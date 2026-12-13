@@ -100,8 +100,9 @@ footer{color:var(--muted);font-size:13px;line-height:1.6}footer a{color:var(--ac
 const API='https://n8n.nexustunnel.sbs/webhook/fatobase-tiktok-direct';
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
-let session=params.get('session')||sessionStorage.getItem('fatobase_tiktok_session')||'';
-if(params.get('session')){sessionStorage.setItem('fatobase_tiktok_session',session);history.replaceState({},'',location.pathname);}
+const hashParams=new URLSearchParams(location.hash.replace(/^#/,''));
+let session=hashParams.get('session')||params.get('session')||sessionStorage.getItem('fatobase_tiktok_session')||'';
+if(hashParams.get('session')||params.get('session')){sessionStorage.setItem('fatobase_tiktok_session',session);history.replaceState({},'',location.pathname);}
 $('connectButton').href=API+'/connect';
 const privacyLabels={PUBLIC_TO_EVERYONE:'Everyone',MUTUAL_FOLLOW_FRIENDS:'Mutual friends',FOLLOWER_OF_CREATOR:'Followers',SELF_ONLY:'Only me'};
 let creator=null;
