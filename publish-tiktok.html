@@ -112,6 +112,7 @@ async function api(path,body){
   let data=await response.json().catch(()=>({}));
   if(Array.isArray(data))data=data[0]||{};
   if(typeof data==='string'){try{data=JSON.parse(data);}catch{data={};}}
+  if(data&&data.json&&typeof data.json==='object')data=data.json;
   if(data&&data.body&&typeof data.body==='object')data=data.body;
   if(data&&data.data&&typeof data.data==='object'&&!data.creator&&!data.publish_id&&!data.status)data=data.data;
   if(!response.ok||data.ok===false)throw new Error(data.message||data.error||'Request failed');
@@ -129,7 +130,8 @@ async function loadCreator(){
   $('connectCard').hidden=true;$('workspace').hidden=false;
   try{
     const data=await api('/creator',{});
-    creator=data.creator||{};
+    creator=data.creator||data.account||data.user||{};
+    if(creator.data&&typeof creator.data==='object')creator={...creator.data,...creator};
     $('accountName').textContent=creator.creator_nickname||creator.display_name||'FatoBase';
     $('accountHandle').textContent=creator.creator_username?'@'+creator.creator_username:'Connected for direct posting';
     if(creator.creator_avatar_url)$('avatar').innerHTML='<img alt="" src="'+creator.creator_avatar_url.replace(/"/g,'&quot;')+'">';
