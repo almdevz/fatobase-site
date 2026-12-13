@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publish to TikTok | FatoBase</title>
+<link rel="icon" href="favicon.svg">
+<style>
+:root{color-scheme:dark;--bg:#0b0f14;--card:#131a22;--muted:#9fb0c0;--text:#f2f6fa;--line:#263241;--accent:#25f4ee;--accent2:#fe2c55}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 15% -10%,#12303a 0,transparent 60%),radial-gradient(800px 500px at 110% 0,#3a1220 0,transparent 55%),var(--bg);color:var(--text)}
+main{max-width:1120px;margin:auto;padding:28px 18px 48px}header{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.brand{font-size:28px;font-weight:850;letter-spacing:-.03em;color:var(--text);text-decoration:none}.brand span{color:var(--accent)}.badge{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:20px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:rgba(19,26,34,.94);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.28);margin-bottom:20px}
+.preview{aspect-ratio:9/16;border-radius:16px;background:linear-gradient(160deg,#0e2a33,#10202b 45%,#2b1020);display:flex;flex-direction:column;justify-content:flex-end;padding:18px;overflow:hidden;position:relative}
+.preview:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 260px at 70% 18%,rgba(37,244,238,.28),transparent 60%),radial-gradient(360px 240px at 20% 85%,rgba(254,44,85,.25),transparent 60%)}
+.preview>*{position:relative}.kicker{color:var(--accent);font-weight:750;font-size:13px;text-transform:uppercase;letter-spacing:.12em}.title{font-size:30px;line-height:1.08;font-weight:850;margin:8px 0}.sub{color:#d6e2ec}
+label{display:block;font-weight:750;margin:18px 0 8px}label:first-child{margin-top:0}.hint{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.45}
+input[type=url],textarea,select{width:100%;background:#0d141c;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 13px;font:inherit}textarea{min-height:96px;resize:vertical}
+.account{display:flex;align-items:center;gap:12px;background:#0d141c;border:1px solid var(--line);border-radius:14px;padding:12px}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;color:#071018;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row small{display:block;color:var(--muted);margin-top:3px}
+.switch{position:relative;width:52px;height:30px;flex:0 0 auto}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;inset:0;background:#2a3746;border-radius:999px;transition:.2s}.slider:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.switch input:checked+.slider{background:#0e7c86}.switch input:checked+.slider:before{transform:translateX(22px)}.switch input:disabled+.slider{opacity:.4}
+.check{display:flex;gap:10px;align-items:flex-start;color:#dbe7f1;font-weight:600}.check input{margin-top:3px;width:18px;height:18px}
+button,.button{display:block;width:100%;border:0;border-radius:14px;padding:15px 18px;font:inherit;font-weight:850;background:linear-gradient(90deg,var(--accent),#7cf7ef);color:#06121a;cursor:pointer;margin-top:20px;text-align:center;text-decoration:none}button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#1b2835;color:var(--text);border:1px solid var(--line)}
+.status{display:none;margin-top:16px;border:1px solid #1f5c66;background:#0d2228;border-radius:14px;padding:14px}.status.show{display:block}.status.error{border-color:#713044;background:#2a121c}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#0d141c;border:1px solid var(--line);border-radius:14px;padding:12px}.stat strong{display:block;font-size:20px}.stat span{color:var(--muted);font-size:12px}
+.video{padding:11px 0;border-bottom:1px solid var(--line)}.video:last-child{border-bottom:0}.video small{color:var(--muted)}
+footer{color:var(--muted);font-size:13px;line-height:1.6}footer a{color:var(--accent)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><a class="brand" href="index.html">Fato<span>Base</span></a><div class="badge">Direct Post to TikTok</div></header>
+
+<section class="card" id="connectCard">
+<h1>Publish an educational video to TikTok</h1>
+<p class="hint">Connect the FatoBase TikTok account, review the caption, privacy and interaction settings, then explicitly confirm the post. Nothing is published before that confirmation.</p>
+<a class="button" id="connectButton" href="#">Connect TikTok account</a>
+<div class="status" id="connectStatus"></div>
+</section>
+
+<div id="workspace" hidden>
+<div class="grid">
+<section>
+<div class="card">
+<div class="preview"><div class="kicker">Educational mini-documentary</div><div class="title" id="previewTitle">Ready to publish</div><div class="sub">Engineering, energy and major works explained in a few minutes.</div></div>
+<p class="hint">Selected video preview.</p>
+</div>
+<div class="card">
+<h2>Account overview</h2>
+<div class="stats">
+<div class="stat"><strong id="followers">—</strong><span>Followers</span></div>
+<div class="stat"><strong id="following">—</strong><span>Following</span></div>
+<div class="stat"><strong id="likes">—</strong><span>Likes</span></div>
+</div>
+<h3>Recent videos</h3>
+<div id="recentVideos"><p class="hint">Loading recent videos…</p></div>
+</div>
+</section>
+
+<section class="card">
+<label>Authorized TikTok account</label>
+<div class="account"><div class="avatar" id="avatar">F</div><div><strong id="accountName">Loading…</strong><div class="hint" id="accountHandle">Connected for direct posting</div></div></div>
+
+<label for="videoUrl">Video URL</label>
+<input id="videoUrl" type="url" placeholder="https://media.nexustunnel.sbs/video.mp4" autocomplete="off">
+<div class="hint">Use the finished video hosted on a verified FatoBase media domain.</div>
+
+<label for="caption">Caption</label>
+<textarea id="caption" maxlength="2200">How is an Itaipu turbine shut down for maintenance? #FatoBase #Itaipu #Engineering #Energy</textarea>
+<div class="hint"><span id="count">0</span>/2200 characters</div>
+
+<label for="privacy">Who can watch this video?</label>
+<select id="privacy" required><option value="" selected>Select privacy</option></select>
+<div class="hint">No privacy option is preselected. The account owner chooses it for every post.</div>
+
+<label>Interactions</label>
+<div class="row"><div><strong>Comments</strong><small id="commentsHint">Allow comments on this video</small></div><label class="switch"><input type="checkbox" id="comments"><span class="slider"></span></label></div>
+<div class="row"><div><strong>Duet</strong><small id="duetHint">Allow duets with this video</small></div><label class="switch"><input type="checkbox" id="duet"><span class="slider"></span></label></div>
+<div class="row"><div><strong>Stitch</strong><small id="stitchHint">Allow stitches with this video</small></div><label class="switch"><input type="checkbox" id="stitch"><span class="slider"></span></label></div>
+
+<label>Disclosures</label>
+<label class="check"><input type="checkbox" id="aigc" checked><span>This content was generated or edited with AI assistance.</span></label>
+<label class="check" style="margin-top:12px"><input type="checkbox" id="commercial"><span>This video promotes a brand, product or service.</span></label>
+<label class="check" style="margin-top:12px"><input type="checkbox" id="ownBrand"><span>It promotes my own brand.</span></label>
+<label class="check" style="margin-top:12px"><input type="checkbox" id="brandedContent"><span>It is branded content for a third party.</span></label>
+
+<button id="publish" disabled>Publish to TikTok</button>
+<button id="draft" class="secondary" disabled>Send to TikTok inbox as draft</button>
+<div class="status" id="status"></div>
+</section>
+</div>
+</div>
+
+<footer>By publishing, the account owner confirms the selected settings. See our <a href="terms.html">Terms of Service</a>, <a href="privacy.html">Privacy Policy</a> and <a href="support.html">Support</a>.</footer>
+</main>
+<script>
+const API='https://n8n.nexustunnel.sbs/webhook/fatobase-tiktok-direct';
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+let session=params.get('session')||sessionStorage.getItem('fatobase_tiktok_session')||'';
+if(params.get('session')){sessionStorage.setItem('fatobase_tiktok_session',session);history.replaceState({},'',location.pathname);}
+$('connectButton').href=API+'/connect';
+const privacyLabels={PUBLIC_TO_EVERYONE:'Everyone',MUTUAL_FOLLOW_FRIENDS:'Mutual friends',FOLLOWER_OF_CREATOR:'Followers',SELF_ONLY:'Only me'};
+let creator=null;
+function showStatus(el,message,error=false){el.textContent=message;el.className='status show'+(error?' error':'');}
+async function api(path,body){
+  const response=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session,...body})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||data.ok===false)throw new Error(data.message||data.error||'Request failed');
+  return data;
+}
+function refresh(){
+  $('count').textContent=$('caption').value.length;
+  const ready=Boolean(session&&creator&&$('videoUrl').value.trim()&&$('privacy').value&&$('caption').value.length<=2200);
+  $('publish').disabled=!ready;$('draft').disabled=!(session&&creator&&$('videoUrl').value.trim());
+}
+['videoUrl','caption','privacy'].forEach(id=>$(id).addEventListener('input',refresh));
+$('privacy').addEventListener('change',refresh);
+async function loadCreator(){
+  if(!session)return;
+  $('connectCard').hidden=true;$('workspace').hidden=false;
+  try{
+    const data=await api('/creator',{});
+    creator=data.creator||{};
+    $('accountName').textContent=creator.creator_nickname||creator.display_name||'FatoBase';
+    $('accountHandle').textContent=creator.creator_username?'@'+creator.creator_username:'Connected for direct posting';
+    if(creator.creator_avatar_url)$('avatar').innerHTML='<img alt="" src="'+creator.creator_avatar_url.replace(/"/g,'&quot;')+'">';
+    const stats=data.stats||{};
+    $('followers').textContent=stats.follower_count??'—';$('following').textContent=stats.following_count??'—';$('likes').textContent=stats.likes_count??'—';
+    const videos=data.videos||[];
+    $('recentVideos').innerHTML=videos.length?videos.slice(0,5).map(v=>'<div class="video"><strong></strong><br><small></small></div>').join(''):'<p class="hint">No recent videos returned.</p>';
+    [...$('recentVideos').querySelectorAll('.video')].forEach((el,i)=>{el.querySelector('strong').textContent=videos[i].title||videos[i].video_description||'Untitled video';el.querySelector('small').textContent=(videos[i].view_count??0)+' views · '+(videos[i].like_count??0)+' likes';});
+    const select=$('privacy');
+    (creator.privacy_level_options||[]).forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=privacyLabels[value]||value;select.appendChild(option);});
+    const controls=[['comments',creator.comment_disabled,'Comments are disabled for this account'],['duet',creator.duet_disabled,'Duet is disabled for this account'],['stitch',creator.stitch_disabled,'Stitch is disabled for this account']];
+    controls.forEach(([id,disabled,hint])=>{$(id).disabled=Boolean(disabled);$(id).checked=false;if(disabled)$(id+'Hint').textContent=hint;});
+    refresh();
+  }catch(error){
+    $('workspace').hidden=true;$('connectCard').hidden=false;
+    showStatus($('connectStatus'),'Connection expired or unavailable. Please connect the TikTok account again.',true);
+    session='';sessionStorage.removeItem('fatobase_tiktok_session');
+  }
+}
+async function submit(mode){
+  const status=$('status');$('publish').disabled=true;$('draft').disabled=true;
+  showStatus(status,mode==='DIRECT'?'Publishing directly to TikTok…':'Sending the video to the TikTok inbox…');
+  try{
+    const data=await api('/publish',{
+      mode,
+      confirmation:true,
+      video_url:$('videoUrl').value.trim(),
+      caption:$('caption').value,
+      privacy_level:$('privacy').value,
+      disable_comment:!$('comments').checked,
+      disable_duet:!$('duet').checked,
+      disable_stitch:!$('stitch').checked,
+      is_aigc:$('aigc').checked,
+      commercial_content:$('commercial').checked,
+      brand_organic_toggle:$('ownBrand').checked,
+      brand_content_toggle:$('brandedContent').checked
+    });
+    if(data.publish_id&&mode==='DIRECT'){
+      showStatus(status,'TikTok is processing the post. Checking status…');
+      for(let attempt=0;attempt<20;attempt++){
+        await new Promise(resolve=>setTimeout(resolve,3000));
+        const result=await api('/status',{publish_id:data.publish_id});
+        if(result.status==='PUBLISH_COMPLETE'){showStatus(status,'Published successfully to the authorized TikTok account.');return;}
+        if(['FAILED','PUBLISH_FAILED','ERROR'].includes(result.status))throw new Error(result.message||'TikTok could not publish the video.');
+      }
+      showStatus(status,'The post is still processing on TikTok. Check the profile in a few minutes.');
+    }else{
+      showStatus(status,data.message||'Video sent to the TikTok inbox as a draft.');
+    }
+  }catch(error){showStatus(status,error.message,true);}
+  finally{refresh();}
+}
+$('publish').addEventListener('click',()=>submit('DIRECT'));
+$('draft').addEventListener('click',()=>submit('UPLOAD'));
+loadCreator();refresh();
+</script>
+</body>
+</html>
