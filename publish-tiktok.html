@@ -109,7 +109,11 @@ let creator=null;
 function showStatus(el,message,error=false){el.textContent=message;el.className='status show'+(error?' error':'');}
 async function api(path,body){
   const response=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session,...body})});
-  const data=await response.json().catch(()=>({}));
+  let data=await response.json().catch(()=>({}));
+  if(Array.isArray(data))data=data[0]||{};
+  if(typeof data==='string'){try{data=JSON.parse(data);}catch{data={};}}
+  if(data&&data.body&&typeof data.body==='object')data=data.body;
+  if(data&&data.data&&typeof data.data==='object'&&!data.creator&&!data.publish_id&&!data.status)data=data.data;
   if(!response.ok||data.ok===false)throw new Error(data.message||data.error||'Request failed');
   return data;
 }
@@ -130,12 +134,12 @@ async function loadCreator(){
     $('accountHandle').textContent=creator.creator_username?'@'+creator.creator_username:'Connected for direct posting';
     if(creator.creator_avatar_url)$('avatar').innerHTML='<img alt="" src="'+creator.creator_avatar_url.replace(/"/g,'&quot;')+'">';
     const stats=data.stats||{};
-    $('followers').textContent=stats.follower_count??'—';$('following').textContent=stats.following_count??'—';$('likes').textContent=stats.likes_count??'—';
-    const videos=data.videos||[];
+    $('followers').textContent=stats.follower_count??stats.followers??'—';$('following').textContent=stats.following_count??stats.following??'—';$('likes').textContent=stats.likes_count??stats.likes??'—';
+    const videos=data.videos||data.recent_videos||[];
     $('recentVideos').innerHTML=videos.length?videos.slice(0,5).map(v=>'<div class="video"><strong></strong><br><small></small></div>').join(''):'<p class="hint">No recent videos returned.</p>';
     [...$('recentVideos').querySelectorAll('.video')].forEach((el,i)=>{el.querySelector('strong').textContent=videos[i].title||videos[i].video_description||'Untitled video';el.querySelector('small').textContent=(videos[i].view_count??0)+' views · '+(videos[i].like_count??0)+' likes';});
     const select=$('privacy');
-    (creator.privacy_level_options||[]).forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=privacyLabels[value]||value;select.appendChild(option);});
+    (creator.privacy_level_options||creator.privacy_options||[]).forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=privacyLabels[value]||value;select.appendChild(option);});
     const controls=[['comments',creator.comment_disabled,'Comments are disabled for this account'],['duet',creator.duet_disabled,'Duet is disabled for this account'],['stitch',creator.stitch_disabled,'Stitch is disabled for this account']];
     controls.forEach(([id,disabled,hint])=>{$(id).disabled=Boolean(disabled);$(id).checked=false;if(disabled)$(id+'Hint').textContent=hint;});
     refresh();
