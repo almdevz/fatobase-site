@@ -130,6 +130,7 @@ async function loadCreator(){
   $('connectCard').hidden=true;$('workspace').hidden=false;
   try{
     const data=await api('/creator',{});
+    if(!data.creator||!data.stats)showStatus($('status'),'Creator response keys: '+Object.keys(data||{}).join(', ')+(data.errors?' · errors: '+JSON.stringify(data.errors):''),true);
     creator=data.creator||data.account||data.user||{};
     if(creator.data&&typeof creator.data==='object')creator={...creator.data,...creator};
     $('accountName').textContent=creator.creator_nickname||creator.display_name||'FatoBase';
